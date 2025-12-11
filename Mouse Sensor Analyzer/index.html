@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouse Movement Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="container">
+        <h1>Mouse Movement Tracker</h1>
+        <div id="input-form">
+            <label for="monitorSelect">Select Monitor:</label>
+            <select id="monitorSelect" onchange="updateCustomFields()">
+                <option value="custom">Custom</option>
+                <option value="24inch1080p">24 inch (1920x1080)</option>
+                <option value="27inch1080p">27 inch (1920x1080)</option>
+                <option value="27inch2k">27 inch (2560x1440)</option>
+                <option value="27inch4k">27 inch (3840x2160)</option>
+            </select><br>
+            <label for="pixels_horizontal">Pixels Horizontal:</label>
+            <input type="number" id="pixels_horizontal" required><br>
+            <label for="pixels_vertical">Pixels Vertical:</label>
+            <input type="number" id="pixels_vertical" required><br>
+            <label for="inches_diagonal">Inches Diagonal:</label>
+            <input type="number" id="inches_diagonal" step="0.01" required><br>
+            <button onclick="startTracking()">Start Tracking</button>
+        </div>
+        <div id="stats" style="display: none;">
+            <p>Max Speed: <span id="maxSpeedDisplay">0</span> m/s</p>
+            <canvas id="speedChart"></canvas>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
